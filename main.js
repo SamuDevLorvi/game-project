@@ -1,24 +1,28 @@
 const canvas = document.getElementById("game-canvas");
-
 const ctx = canvas.getContext("2d");
+const cellsize = 30;
 
-const cellSize = 30;
+//elige color de las,lineas
+ctx.strokeStyle = "#384475";
+//establece grosor
+ctx.lineWidth = 1;
 
-function drawBlock(column, row, color) {
-     const x = column * cellSize;
-     const y = row * cellSize;
-
-     ctx.fillStyle = color;
-     ctx.fillRect(x, y, cellSize, cellSize);
+//dibujo de lineas verticales
+for (let i = 1; i < 10; i++) {
+     //empieza un trazado nuevo
+     ctx.beginPath();
+     //defines punto de inicio
+     ctx.moveTo(cellsize * i, 0);
+     //define hasta donde se va a dibujar la linea una linea hasta abajo del lienzo
+     ctx.lineTo(cellsize * i, canvas.height);
+     //pinta el trazado
+     ctx.stroke();
 }
-const shape = [
-     [0, 1, 0],
-     [1, 1, 1],
-];
-for (let row = 0; row < shape.length; row++) {
-     for (let column = 0; column < shape[row].length; column++) {
-          if (shape[row][column] === 1) {
-               drawBlock(column, row, "purple");
-          }
-     }
+
+//dibujo de lineas horizontales
+for (let i = 1; i < 20; i++) {
+     ctx.beginPath();
+     ctx.moveTo(0, cellsize * i);
+     ctx.lineTo(canvas.height, cellsize * i);
+     ctx.stroke();
 }
